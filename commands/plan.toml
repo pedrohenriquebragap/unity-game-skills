@@ -1,0 +1,14 @@
+description = "Break a Unity game spec into dependency-ordered playable vertical slices with verification criteria"
+
+prompt = """
+Invoke the `milestone-and-slice-planning` skill.
+
+Read `GAME_SPEC.md` and `GAME_STANDARDS.md` (if present). Break the work into dependency-ordered playable vertical slices:
+- Slice 0: Project bootstrap, Unity packages (`unity-package-management`), `.asmdef` layout, `GEMINI.md` & `GAME_CONTEXT.md`
+- Slice 1: Playable graybox core loop (input → action → win/lose/restart)
+- Slice 2: Core systems (physics/AI/UI/save/audio/netcode) mapped to exact `using-unity` skills
+- Slice 3: Polish, game feel (`craft-game-floors`), lighting/URP post-processing, localization & accessibility
+- Slice 4: Profiling, Project Auditor (`project-auditor-fixes`), build automation & release QA
+
+For each task specify: target `.asmdef`/files, matching official `using-unity` skill, EditMode/PlayMode test, and `unity-pipeline` runtime verification check. Save as `GAME_PLAN.md` and confirm before building.
+"""

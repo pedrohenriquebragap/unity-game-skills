@@ -1,0 +1,12 @@
+description = "Build the next Unity vertical slice incrementally using official using-unity guidance, UTF tests, and Play Mode proof"
+
+prompt = """
+Invoke `incremental-vertical-slicing` (paired with `unity-csharp-and-architecture` and the matching official `using-unity` subsystem skill).
+
+Work through the next pending task in `GAME_PLAN.md` in a thin, playable slice:
+1. Read `GAME_CONTEXT.md` and the specific target files only (do not flood context by reading unrelated scripts).
+2. Load the matching official `using-unity` reference before writing Unity APIs, shaders, UI, physics, or UGS code.
+3. Implement clean, allocation-free C# with EditMode/PlayMode tests.
+4. Compile, run tests, and verify in live Play Mode (`unity-pipeline` / `unity-cli`) with zero console errors.
+5. Update `GAME_CONTEXT.md` at the completed slice boundary and commit cleanly (including `.meta` files).
+"""

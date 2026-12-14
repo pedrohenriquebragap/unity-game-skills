@@ -1,0 +1,12 @@
+description = "Simplify Unity C# scripts, decouple MonoBehaviours, and clean prefabs/scenes without changing gameplay behavior"
+
+prompt = """
+Invoke `unity-script-and-prefab-simplification`.
+
+First ensure EditMode/PlayMode tests are green and capture a baseline Play Mode check (`unity-pipeline`).
+Then simplify without changing gameplay behavior:
+1. Extract pure C# domain logic from bloated `MonoBehaviour` God classes.
+2. Replace duplicated prefab hierarchies with Prefab Variants and shared ScriptableObject configs.
+3. Remove unused scripts, dead serialized fields, and stray `Debug.Log` calls while preserving `.meta` GUID integrity.
+4. Re-run all UTF tests and confirm identical Play Mode behavior.
+"""

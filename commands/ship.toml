@@ -1,0 +1,57 @@
+description = "Run the pre-release Unity QA gate via Antigravity parallel invoke_subagent fan-out, then synthesize a GO/NO-GO launch decision"
+
+prompt = """
+Invoke the `game-release-and-store-launch` skill.
+
+`/ship` is an **Antigravity-native parallel fan-out orchestrator**. It spawns three specialist Unity personas concurrently via `invoke_subagent` (read-only analysis — never mutating the live Unity Editor in parallel), then merges their reports into a single GO/NO-GO release decision with a rollback plan.
+
+## Phase A — Parallel Fan-Out (`invoke_subagent` in one turn)
+
+Call `invoke_subagent` concurrently for all three personas in a single assistant turn:
+
+1. **`unity-code-reviewer`** — Five-axis review of C# scripts, `.asmdef` boundaries, hot-path GC allocs, prefab/scene hygiene, and official `using-unity` alignment.
+2. **`unity-security-liveops-auditor`** — Server authority, anti-cheat, UGS Cloud Code (`build-live-game`), Netcode RPC validation (`build-multiplayer-game`), IAP receipts (`implement-in-app-purchases`), LevelPlay privacy, and secrets/debug-menu stripping.
+3. **`unity-gameplay-qa-engineer`** — EditMode/PlayMode UTF test coverage, physics/NavMesh/UI edge cases, and `unity-pipeline` runtime proof coverage.
+
+Remember Antigravity's Single-Writer Unity Editor rule: subagents inspect code, configs, test logs, and captured screenshots in parallel; the main coordinator runs any live `unity-cli` / `unity-pipeline` commands sequentially.
+
+## Phase B — Merge in Main Context
+
+Synthesize all three reports plus direct release checks:
+1. **Code & Scene Quality** — Deduplicate Critical/Required findings from `unity-code-reviewer` and `project-auditor-fixes`.
+2. **Security, Anti-Cheat & LiveOps** — Promote any Critical/High `unity-security-liveops-auditor` findings to release blockers.
+3. **Performance & Platform Budgets** — Verify FPS, GC, memory, and build size against `GAME_STANDARDS.md`.
+4. **Game Feel & Accessibility** — Verify core loop polish (`craft-game-floors`), UI contrast, remapping, and localization.
+5. **Build & Store Readiness** — Verify clean target build via `unity-cli`, stripped debug/cheat menus, symbols/crash reporting, and updated `GAME_CONTEXT.md` / changelog.
+
+## Phase C — Release Decision & Rollback Plan
+
+```markdown
+## Unity Ship Decision: GO | NO-GO
+
+### Release Blockers (Must Fix Before Ship)
+- [Source persona: Critical finding + file/scene]
+
+### Recommended Fixes (Should Fix)
+- [Source persona: Required finding]
+
+### Acknowledged Risks
+- [Risk + mitigation]
+
+### Rollback & Hotfix Plan
+- Previous stable build / store track: [version + tag]
+- Rollback / Remote Config kill-switch steps: [exact steps]
+- Telemetry alert trigger: [crash rate / retention drop threshold]
+
+### Specialist Reports (Full)
+- [unity-code-reviewer report]
+- [unity-security-liveops-auditor report]
+- [unity-gameplay-qa-engineer report]
+```
+
+## Rules
+1. Spawn all three Phase A personas concurrently in one turn via `invoke_subagent`.
+2. Personas never spawn other personas; the main agent merges in Phase B.
+3. Any Critical finding defaults the verdict to NO-GO unless explicitly accepted by the user.
+4. Rollback plan is mandatory before any GO decision.
+"""

@@ -1,0 +1,15 @@
+description = "Define and enforce the Unity project's quality contract in GAME_STANDARDS.md"
+
+prompt = """
+Invoke `game-standards-and-constraints`.
+
+Interview the user (supplying production defaults when no number is given) to establish `GAME_STANDARDS.md`:
+- Target FPS & frame budget (e.g., 60 FPS / 16.6 ms mobile, 120 FPS / 8.3 ms PC, 90 FPS XR)
+- Hot-path GC allocation ceiling (`0 B/frame` in steady-state gameplay loops)
+- Build size & memory budget (WebGL / Mobile / Desktop)
+- Architecture floor (`.asmdef` boundaries, zero compiler warnings, zero missing scripts, `.meta` hygiene)
+- Test & Play Mode verification floor (EditMode + PlayMode UTF + `unity-pipeline` zero-error check)
+- Official `using-unity` compliance (`project-auditor-fixes` zero critical findings)
+
+Save `GAME_STANDARDS.md` and guard against silently weakening thresholds during development.
+"""

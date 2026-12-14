@@ -1,0 +1,14 @@
+description = "Conduct a five-axis Unity C#, prefab, and scene review"
+
+prompt = """
+Invoke `unity-code-and-scene-review`.
+
+Review the current diff, C# scripts, prefabs, and scenes across five axes:
+1. Gameplay & Unity Lifecycle Correctness
+2. C# / ScriptableObject / `.asmdef` Architecture
+3. Hot-Path GC Allocations & Frame-Budget Performance
+4. Scene, Prefab & `.meta` Hygiene
+5. Official `using-unity` Plugin Best Practices (cross-check `project-auditor-fixes` when available)
+
+Report findings as Critical, Required, Optional, and Nit with exact fixes and an APPROVE / REQUEST CHANGES verdict.
+"""

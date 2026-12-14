@@ -1,0 +1,7 @@
+description = "Run a Unity game accessibility and localization audit via unity-accessibility-auditor"
+
+prompt = """
+Invoke `game-accessibility-and-localization` and spawn the `unity-accessibility-auditor` persona via `invoke_subagent`.
+
+Audit UI contrast, TextMeshPro scaling & CJK fallbacks (`optimize-text-mesh-pro`), input remapping, subtitles/captions, Audio Mixer group sliders (`route-audio-to-mixer-groups`), Localization String/Asset Tables (`localize-unity-project`), and XR comfort (`create-xr` if applicable).
+"""

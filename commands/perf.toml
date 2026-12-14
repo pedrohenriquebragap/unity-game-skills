@@ -1,0 +1,7 @@
+description = "Run a Unity frame-budget, GC, rendering, audio, and Project Auditor performance sweep via unity-performance-auditor"
+
+prompt = """
+Invoke `unity-performance-and-frame-budget` and spawn the `unity-performance-auditor` persona via `invoke_subagent`.
+
+Audit hot-path GC allocations, SRP Batcher / URP Render Graph (`validate-urp-render-graph-renderer-feature`), Audio (`optimize-audio`), TextMeshPro (`optimize-text-mesh-pro`), SpriteAtlas (`manage-sprite-atlas`), WebGL/WebGPU (`optimize-web`), and Project Auditor findings (`project-auditor-fixes`).
+"""

@@ -1,0 +1,8 @@
+description = "Run Unity TDD workflow — EditMode/PlayMode tests, Prove-It bug reproduction, and unity-pipeline Play Mode verification"
+
+prompt = """
+Invoke `unity-tdd-and-playmode-testing` and `playmode-and-pipeline-verification`.
+
+- **New mechanic or system:** Write failing EditMode (pure C# logic) and/or PlayMode (scene/physics/UI) Unity Test Framework tests first, implement the minimal code to pass, then refactor cleanly.
+- **Bug report (Prove-It pattern):** Reproduce the bug with a failing UTF test or `unity-pipeline` check first, fix the root cause (consulting `fix-3d-physics-collisions`, `create-2d-physics`, etc. from `using-unity` when applicable), prove the test passes, and confirm in Play Mode with zero console errors.
+"""

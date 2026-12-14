@@ -1,0 +1,11 @@
+description = "Start spec-driven Unity game design — write a structured GAME_SPEC.md aligned with Unity's official using-unity skills"
+
+prompt = """
+Invoke the `game-spec-driven-design` skill (and check `using-unity` → `new-unity-project` if starting a brand-new Unity repository).
+
+First check whether `GAME_SPEC.md` already exists in the project root:
+- **New game spec:** Clarify core gameplay loop, genre, target platforms (Desktop/Mobile/WebGL/XR), render pipeline (URP/HDRP/2D), multiplayer/LiveOps/monetization needs, and boundaries. Write `GAME_SPEC.md` covering: Core Loop & Win/Lose States, Target Platforms & Unity Version, Package & Official `using-unity` Skill Map, C# & Scene Architecture, Testing & Verification Strategy, and Boundaries (Always / Ask First / Never).
+- **Delta spec (`GAME_SPEC.md` exists):** Do not overwrite it — write `GAME_SPEC-<feature-slug>.md` covering only the new feature or system change.
+
+Confirm with the user before writing C# scripts or mutating Unity scenes.
+"""

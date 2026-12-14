@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "unity-game-skills",
+  "displayName": "Unity Game Skills (Antigravity)",
+  "version": "1.0.0",
+  "description": "Production-grade Unity game development lifecycle skills, specialist Antigravity personas, and slash commands inspired by agent-skills and natively integrated with Unity Technologies' official Unity plugin (using-unity).",
+  "author": {
+    "name": "Pedro Henrique Braga",
+    "url": "https://github.com/pedrohenriquebragap"
+  },
+  "homepage": "https://github.com/pedrohenriquebragap/unity-game-skills",
+  "repository": "https://github.com/pedrohenriquebragap/unity-game-skills",
+  "suggestedPrompts": [
+    "Start a new Unity game spec (GAME_SPEC.md) and align packages with Unity's official using-unity skills",
+    "Build the next playable vertical slice incrementally and verify it in Play Mode with unity-pipeline",
+    "Run a full pre-release /ship audit (C# review, LiveOps security, QA coverage, Project Auditor, and frame budget)"
+  ]
+}
